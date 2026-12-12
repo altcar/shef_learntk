@@ -5,7 +5,6 @@ import path from 'node:path';
 
 import starlight from '@astrojs/starlight';
 import vercel from '@astrojs/vercel';
-import tailwind from '@astrojs/tailwind';
 
 const LESSONS_DIR = fileURLToPath(new URL('./src/assets/lessons', import.meta.url));
 const LESSON_MODULE = 'virtual:learntk-lessons';
@@ -95,15 +94,14 @@ export default defineConfig({
       sidebar: [
         {
           label: 'Beginner · Python Foundations',
-          autogenerate: { directory: '24b' },
+          items: [{ autogenerate: { directory: '24b' } }],
         },
         {
           label: 'Advanced · Python in Practice',
-          autogenerate: { directory: 'advanced' },
+          items: [{ autogenerate: { directory: 'advanced' } }],
         },
       ],
     }),
-    tailwind(),
   ],
 
   adapter: vercel(),
